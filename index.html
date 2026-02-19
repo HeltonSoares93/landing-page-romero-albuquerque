@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PERNAMBUCO MERECE RESPOSTAS — Deputado João Silva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #D62828;
+    --red-dark: #A01010;
+    --red-light: #FF4444;
+    --yellow: #F7B731;
+    --dark: #0D0D0D;
+    --dark2: #1A1A1A;
+    --dark3: #252525;
+    --gray: #888;
+    --light: #F5F0EB;
+    --white: #fff;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--dark);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* === HERO === */
+  .hero {
+    min-height: 100vh;
+    background: var(--dark);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 50% 0%, rgba(214,40,40,0.18) 0%, transparent 70%),
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.03) 39px, rgba(255,255,255,0.03) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.03) 39px, rgba(255,255,255,0.03) 40px);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--red-light);
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 12vw, 160px);
+    line-height: 0.9;
+    letter-spacing: -2px;
+    margin-bottom: 8px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero-title span.red { color: var(--red); }
+  .hero-title span.outline {
+    -webkit-text-stroke: 2px var(--white);
+    color: transparent;
+  }
+  .hero-sub {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(18px, 3vw, 28px);
+    font-style: italic;
+    color: var(--yellow);
+    margin: 24px 0 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+  .hero-cta-wrap {
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  .btn-primary {
+    background: var(--red);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 20px 52px;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none;
+    display: inline-block;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+  .btn-primary:hover { background: var(--red-light); transform: translateY(-2px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--gray);
+    font-size: 14px;
+    border: 1px solid #333;
+    padding: 12px 32px;
+    cursor: pointer;
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--white); color: var(--white); }
+
+  /* === COUNTER === */
+  .counter-bar {
+    background: var(--red);
+    padding: 16px 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(16px, 2.5vw, 22px);
+    letter-spacing: 2px;
+  }
+  .counter-bar span.number {
+    font-size: clamp(24px, 4vw, 36px);
+    color: var(--yellow);
+  }
+
+  /* === SCANDAL CARDS === */
+  .section {
+    padding: 96px 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 6vw, 80px);
+    line-height: 1;
+    margin-bottom: 48px;
+  }
+  .scandal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 2px;
+  }
+  .scandal-card {
+    background: var(--dark2);
+    padding: 40px 32px;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+    transition: background 0.3s;
+  }
+  .scandal-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 4px; height: 100%;
+    background: var(--red);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.3s;
+  }
+  .scandal-card:hover { background: var(--dark3); }
+  .scandal-card:hover::before { transform: scaleY(1); }
+  .scandal-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    line-height: 1;
+    color: var(--dark3);
+    position: absolute;
+    top: 16px; right: 24px;
+    transition: color 0.3s;
+  }
+  .scandal-card:hover .scandal-num { color: var(--red-dark); }
+  .scandal-tag {
+    display: inline-block;
+    background: var(--red);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    margin-bottom: 16px;
+  }
+  .scandal-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .scandal-card p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #aaa;
+  }
+  .scandal-value {
+    margin-top: 20px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--yellow);
+  }
+  .scandal-value span { font-family: 'DM Sans', sans-serif; font-size: 12px; color: #888; display: block; }
+
+  /* === TIMELINE === */
+  .timeline-section {
+    background: var(--dark2);
+    padding: 96px 24px;
+  }
+  .timeline-inner { max-width: 800px; margin: 0 auto; }
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+    border-left: 2px solid #333;
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 40px;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.5s;
+  }
+  .tl-item.visible { opacity: 1; transform: translateX(0); }
+  .tl-dot {
+    position: absolute;
+    left: -40px;
+    top: 4px;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--red);
+    border: 3px solid var(--dark2);
+    box-shadow: 0 0 0 2px var(--red);
+  }
+  .tl-date {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: var(--red);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .tl-text {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #ccc;
+  }
+  .tl-text strong { color: var(--white); }
+
+  /* === FORM === */
+  .form-section {
+    background: linear-gradient(135deg, var(--red-dark) 0%, #6B0000 100%);
+    padding: 96px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .form-section::before {
+    content: 'ASSINE';
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 300px;
+    color: rgba(255,255,255,0.04);
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+  .form-inner {
+    max-width: 640px;
+    margin: 0 auto;
+    position: relative;
+  }
+  .form-inner .section-title { color: #fff; }
+  .form-desc {
+    font-size: 16px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 40px;
+  }
+  .form-group {
+    margin-bottom: 16px;
+  }
+  .form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 8px;
+  }
+  .form-group input, .form-group select {
+    width: 100%;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    padding: 16px 20px;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .form-group input::placeholder { color: rgba(255,255,255,0.3); }
+  .form-group input:focus, .form-group select:focus {
+    border-color: var(--yellow);
+    background: rgba(255,255,255,0.12);
+  }
+  .form-group select option { background: #333; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-submit {
+    width: 100%;
+    background: var(--yellow);
+    color: var(--dark);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding: 22px;
+    border: none;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: opacity 0.2s, transform 0.15s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+  .form-submit:hover { opacity: 0.9; transform: translateY(-2px); }
+  .form-privacy {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    margin-top: 16px;
+    line-height: 1.5;
+  }
+  .success-msg {
+    display: none;
+    background: rgba(0,200,100,0.15);
+    border: 1px solid rgba(0,200,100,0.4);
+    color: #4eff9a;
+    padding: 24px;
+    text-align: center;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-top: 24px;
+  }
+
+  /* === SOCIAL PROOF === */
+  .proof-section {
+    padding: 64px 24px;
+    background: var(--dark3);
+    text-align: center;
+  }
+  .proof-row {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 48px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .proof-item { text-align: center; }
+  .proof-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    color: var(--red);
+    line-height: 1;
+  }
+  .proof-label {
+    font-size: 13px;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-top: 4px;
+  }
+
+  /* === SHARE === */
+  .share-section {
+    padding: 64px 24px;
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .share-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+  .share-btn {
+    padding: 14px 28px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s, opacity 0.2s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .share-btn:hover { transform: translateY(-2px); opacity: 0.9; }
+  .share-btn.whatsapp { background: #25D366; color: #fff; }
+  .share-btn.twitter  { background: #000; color: #fff; border: 1px solid #333; }
+  .share-btn.facebook { background: #1877F2; color: #fff; }
+  .share-btn.download { background: var(--dark2); color: var(--yellow); border: 1px solid #444; }
+
+  /* === FOOTER === */
+  footer {
+    background: #050505;
+    border-top: 1px solid #1a1a1a;
+    padding: 40px 24px;
+    text-align: center;
+    font-size: 12px;
+    color: #555;
+    line-height: 1.8;
+  }
+  footer a { color: #777; text-decoration: none; }
+  footer strong { color: var(--red); }
+
+  /* === UTILS === */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .divider {
+    width: 60px; height: 4px;
+    background: var(--red);
+    margin-bottom: 32px;
+  }
+
+  @media (max-width: 600px) {
+    .form-row { grid-template-columns: 1fr; }
+    .scandal-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== COUNTER BAR ===== -->
+<div class="counter-bar">
+  🔴 DINHEIRO PÚBLICO SOB SUSPEITA:&nbsp;
+  <span class="number" id="counter">R$ 0</span>&nbsp;
+  em contratos investigados — APENAS EM 2023–2026
+</div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <p class="hero-eyebrow">Pernambuco exige transparência</p>
+  <h1 class="hero-title">
+    <span class="red">OS</span> FATOS<br>
+    <span class="outline">QUE ELA</span><br>
+    <span class="red">NÃO QUER</span><br>
+    QUE VOCÊ SAIBA
+  </h1>
+  <p class="hero-sub">Hospital do marido. Ônibus da família. Espionagem política.</p>
+  <div class="hero-cta-wrap">
+    <a href="#assine" class="btn-primary">Quero receber as investigações completas</a>
+    <a href="#fatos" class="btn-ghost">Ver os fatos ↓</a>
+  </div>
+</section>
+
+<!-- ===== SCANDAL CARDS ===== -->
+<section class="section" id="fatos">
+  <p class="section-label">Os 3 escândalos documentados</p>
+  <h2 class="section-title">O QUE ESTÁ<br>EM JOGO</h2>
+  <div class="scandal-grid">
+
+    <div class="scandal-card">
+      <div class="scandal-num">01</div>
+      <span class="scandal-tag">Conflito de Interesses</span>
+      <h3>Hospital do<br>Marido da Vice</h3>
+      <p>O marido da vice-governadora Priscila Krause é sócio-administrador de um hospital que recebeu cerca de R$ 67 milhões do governo estadual. Nos 15 dias em que ela assumiu o Executivo, foram feitos mais de 25 repasses ao hospital da família.</p>
+      <div class="scandal-value">R$ 67 mi<span>em repasses investigados pelo DenaSUS e TCE-PE</span></div>
+    </div>
+
+    <div class="scandal-card">
+      <div class="scandal-num">02</div>
+      <span class="scandal-tag">Omissão na Fiscalização</span>
+      <h3>Ônibus<br>da Família Lyra</h3>
+      <p>A Logo Caruaruense, empresa da família da governadora, operou 3 anos sem vistorias obrigatórias, com ônibus acima do limite legal de idade. O governo estadual — responsável pela fiscalização — não tomou nenhuma providência. Dívida de R$ 904 mil em impostos.</p>
+      <div class="scandal-value">3 anos<span>operando fora da lei sem fiscalização estadual</span></div>
+    </div>
+
+    <div class="scandal-card">
+      <div class="scandal-num">03</div>
+      <span class="scandal-tag">Decisão do STF</span>
+      <h3>Espionagem<br>Política</h3>
+      <p>O Supremo Tribunal Federal determinou que a Polícia Federal investigue suposto monitoramento ilegal de aliados do prefeito João Campos — principal adversário de Raquel Lyra nas eleições de 2026 — pela Polícia Civil estadual.</p>
+      <div class="scandal-value">STF<span>mandou a PF investigar a Polícia Civil de PE</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== PROOF ===== -->
+<div class="proof-section">
+  <div class="proof-row">
+    <div class="proof-item">
+      <div class="proof-num">67<small style="font-size:0.5em">mi</small></div>
+      <div class="proof-label">Repasses ao hospital da família</div>
+    </div>
+    <div class="proof-item">
+      <div class="proof-num">+25</div>
+      <div class="proof-label">Repasses em 15 dias de vice no poder</div>
+    </div>
+    <div class="proof-item">
+      <div class="proof-num">3<small style="font-size:0.5em">anos</small></div>
+      <div class="proof-label">Sem vistoria nos ônibus da família</div>
+    </div>
+    <div class="proof-item">
+      <div class="proof-num">904<small style="font-size:0.5em">mil</small></div>
+      <div class="proof-label">Dívida em impostos federais</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TIMELINE ===== -->
+<section class="timeline-section">
+  <div class="timeline-inner">
+    <p class="section-label">Linha do tempo</p>
+    <h2 class="section-title" style="color:#fff; font-family:'Bebas Neue',sans-serif; font-size:clamp(40px,6vw,80px); margin-bottom:48px;">COMO<br>CHEGAMOS AQUI</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <p class="tl-date">2022 — Eleição</p>
+        <p class="tl-text"><strong>Raquel Lyra é eleita governadora.</strong> Última vistoria da Logo Caruaruense. CRC vence e não é renovado.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <p class="tl-date">2023 — 1º Ano de Governo</p>
+        <p class="tl-text"><strong>Repasses ao hospital do marido da vice aumentam 42%</strong> em relação à gestão anterior. Ônibus da família continuam sem vistoria.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <p class="tl-date">2024 — TCE-PE entra em ação</p>
+        <p class="tl-text"><strong>TCE-PE abre auditoria especial</strong> após denúncia na Alepe. Contrato de R$ 17,3 mi por dispensa de licitação é questionado como "manifesto conflito de interesses".</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <p class="tl-date">Jan 2026 — Escândalos chegam ao público</p>
+        <p class="tl-text"><strong>Reportagem expõe irregularidades da Logo Caruaruense.</strong> Pedido de impeachment na Alepe. EPTI muda de presidente. Novo presidente é denunciado por mensagens racistas.</p>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <p class="tl-date">Fev 2026 — STF e Auditoria Federal</p>
+        <p class="tl-text"><strong>DenaSUS inicia inspeção presencial no hospital.</strong> Prazo para documentos vence — governo não entrega. STF manda PF investigar espionagem política.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FORM / LEAD ===== -->
+<section class="form-section" id="assine">
+  <div class="form-inner">
+    <p class="section-label" style="color:rgba(255,255,255,0.6)">Fiscalização cidadã</p>
+    <h2 class="section-title">RECEBA<br>CADA<br>DENÚNCIA</h2>
+    <p class="form-desc">
+      Cadastre-se e receba, direto no seu WhatsApp ou e-mail, cada nova revelação documentada sobre a gestão do Estado — com fontes, números e o que o governo está (ou não está) respondendo.
+    </p>
+    <form id="leadForm">
+      <div class="form-group">
+        <label>Seu nome completo</label>
+        <input type="text" name="nome" placeholder="Como posso te chamar?" required>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>WhatsApp</label>
+          <input type="tel" name="whatsapp" placeholder="(81) 99999-9999" required>
+        </div>
+        <div class="form-group">
+          <label>E-mail</label>
+          <input type="email" name="email" placeholder="seu@email.com">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Seu município</label>
+          <input type="text" name="cidade" placeholder="Ex: Caruaru, Recife..." required>
+        </div>
+        <div class="form-group">
+          <label>Bairro ou zona</label>
+          <input type="text" name="bairro" placeholder="Seu bairro">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>O que mais te preocupa neste governo?</label>
+        <select name="prioridade">
+          <option value="">Escolha um tema...</option>
+          <option value="saude">Saúde pública (hospitais, filas, SUS)</option>
+          <option value="transporte">Transporte (ônibus, passagem, segurança)</option>
+          <option value="corrupcao">Corrupção e desvio de dinheiro público</option>
+          <option value="seguranca">Segurança pública</option>
+          <option value="fiscalizacao">Fiscalização e transparência</option>
+        </select>
+      </div>
+      <button type="submit" class="form-submit">✊ Quero fiscalizar junto — me cadastrar agora</button>
+      <p class="form-privacy">🔒 Seus dados não serão vendidos ou compartilhados. Usaremos apenas para enviar informações sobre a fiscalização do governo estadual. Você pode sair da lista a qualquer momento.</p>
+    </form>
+    <div class="success-msg" id="successMsg">
+      ✅ <strong>Cadastro confirmado!</strong><br>
+      Em breve você receberá um link no WhatsApp para confirmar seu cadastro. Obrigado por fiscalizar junto com a gente — Pernambuco precisa de cidadãos atentos!
+    </div>
+  </div>
+</section>
+
+<!-- ===== SHARE ===== -->
+<section class="share-section">
+  <p class="section-label" style="text-align:center">Espalhe a verdade</p>
+  <h2 class="section-title" style="text-align:center; font-family:'Bebas Neue',sans-serif; font-size:clamp(36px,5vw,64px);">COMPARTILHE<br>COM QUEM VOCÊ CONHECE</h2>
+  <p style="color:#888; font-size:14px; line-height:1.7; margin-bottom: 8px;">Quanto mais pernambucanos souberem, mais difícil fica esconder. Compartilhe nos grupos de família, de trabalho, de amigos.</p>
+  <div class="share-buttons">
+    <a class="share-btn whatsapp" href="https://api.whatsapp.com/send?text=Os%20fatos%20que%20o%20governo%20de%20PE%20n%C3%A3o%20quer%20que%20voc%C3%AA%20saiba%3A%20hospital%20do%20marido%20da%20vice%2C%20%C3%B4nibus%20da%20fam%C3%ADlia%20da%20governadora%20e%20espionagem%20pol%C3%ADtica.%20Veja%20os%20fatos%20documentados%3A%20%5BLINK%5D" target="_blank">
+      📱 WhatsApp
+    </a>
+    <a class="share-btn twitter" href="https://twitter.com/intent/tweet?text=Hospital+do+marido%2C+%C3%B4nibus+da+fam%C3%ADlia%2C+espionagem+pol%C3%ADtica.+3+esc%C3%A2ndalos+documentados+no+governo+de+Pernambuco.+%5BLINK%5D" target="_blank">
+      𝕏 Twitter/X
+    </a>
+    <a class="share-btn facebook" href="https://www.facebook.com/sharer/sharer.php?u=LINK_AQUI" target="_blank">
+      Facebook
+    </a>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <p>Material produzido por <strong>Deputado [SEU NOME]</strong> — Mandato do Povo · Assembleia Legislativa de Pernambuco</p>
+  <p style="margin-top:8px;">Todas as informações são baseadas em documentos públicos, reportagens jornalísticas e pronunciamentos oficiais.</p>
+  <p style="margin-top:16px;"><a href="#">Política de Privacidade</a> · <a href="#">Cancelar cadastro</a> · CNPJ do Comitê: XX.XXX.XXX/0001-XX</p>
+  <p style="margin-top:8px; font-size:10px; color:#333;">Este material é de responsabilidade do comitê eleitoral do candidato. Material de oposição ao governo estadual.</p>
+</footer>
+
+<script>
+  // Counter animation
+  const final = 105200000; // ~105 mi (hospital + logo)
+  const el = document.getElementById('counter');
+  let current = 0;
+  const step = Math.ceil(final / 120);
+  const interval = setInterval(() => {
+    current = Math.min(current + step, final);
+    el.textContent = 'R$ ' + (current / 1e6).toFixed(1).replace('.', ',') + ' mi';
+    if (current >= final) clearInterval(interval);
+  }, 20);
+
+  // Timeline scroll reveal
+  const items = document.querySelectorAll('.tl-item');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.2 });
+  items.forEach((item, i) => {
+    item.style.transitionDelay = (i * 0.08) + 's';
+    obs.observe(item);
+  });
+
+  // Form submit
+  document.getElementById('leadForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    // Aqui você integraria com seu CRM/RD Station/ActiveCampaign/planilha
+    const data = new FormData(this);
+    console.log('Lead capturado:', Object.fromEntries(data));
+    this.style.display = 'none';
+    document.getElementById('successMsg').style.display = 'block';
+    // Exemplo de integração: fetch('/api/leads', { method: 'POST', body: JSON.stringify(...) })
+  });
+</script>
+</body>
+</html>
